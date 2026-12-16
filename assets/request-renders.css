@@ -1,0 +1,147 @@
+/* ------------------------------------------------------------------
+   Lookatrium — "Send 1 product photo → get 3 free custom renders"
+   Shared by /index.html (landing) and /demo/index.html (studio demo).
+   Relies on the colour variables each page already defines
+   (--ink, --ink-2, --muted, --line, --line-dark, --paper, --white,
+   --clay, --olive, --serif, --sans).
+   ------------------------------------------------------------------ */
+
+.rf-block { --rf-gap: 12px; }
+
+.rf-headline {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 3.6vw, 1.62rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.rf-headline .rf-arrow { color: var(--clay); padding: 0 0.14em; }
+
+.rf-sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+
+[data-render-form] { margin: 0; }
+.rf-body { display: grid; gap: var(--rf-gap, 12px); }
+
+.rf-field { display: block; }
+.rf-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rf-label em {
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.rf-input {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  outline: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rf-input::placeholder { color: #a0968b; }
+.rf-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(65, 74, 54, 0.14); }
+.rf-input.invalid { border-color: #b04b3a; box-shadow: 0 0 0 3px rgba(176, 75, 58, 0.12); }
+textarea.rf-input { min-height: 62px; resize: vertical; }
+
+.rf-error {
+  margin: 0;
+  color: #a54332;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.rf-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 28px -18px rgba(28, 26, 23, 0.8);
+}
+.rf-submit:hover { background: var(--olive); transform: translateY(-1px); }
+.rf-submit:disabled { opacity: 0.55; cursor: progress; transform: none; }
+.rf-submit .rf-arrow { transition: transform 0.2s ease; }
+.rf-submit:hover .rf-arrow { transform: translateX(3px); }
+
+.rf-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.58;
+}
+.rf-note strong { color: var(--ink-2); font-weight: 700; }
+.rf-note a { color: var(--ink-2); border-bottom: 1px solid var(--line-dark); }
+
+.rf-success {
+  padding: 15px 16px;
+  border: 1px solid rgba(65, 74, 54, 0.18);
+  border-radius: 14px;
+  background: rgba(65, 74, 54, 0.07);
+}
+.rf-success h4 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.rf-success p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.58;
+}
+.rf-success .rf-reset {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-dark);
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+/* Compact variant used inside the studio demo */
+.rf-compact .rf-headline { font-size: 1.16rem; }
+.rf-compact .rf-sub { font-size: 11px; margin-bottom: 12px; }
+.rf-compact .rf-label { font-size: 9px; }
+.rf-compact .rf-input { font-size: 12.5px; padding: 9px 12px; border-radius: 10px; }
+.rf-compact .rf-submit { min-height: 42px; font-size: 12.5px; }
+.rf-compact .rf-body { gap: 10px; }
